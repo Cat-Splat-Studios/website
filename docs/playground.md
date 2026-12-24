@@ -120,7 +120,9 @@ they should have been.
 
 ## What is deliberately not here
 
-- **No Unity build, of anything.** If that changes, it belongs somewhere other than this
-  repo, and the reasoning in the deleted plans is in the git history.
+- **No Unity build in the Playground.** The site does host one now, NEON KEYS, but it
+  lives under `/games/neon-keys/` with its own page and its own rules in the README. The
+  Playground stays hand-written JavaScript, and the reasoning in the deleted plans is in
+  the git history.
 - **No score keeping, accounts or persistence beyond `localStorage`.** The site has no
   backend and should not grow one for a toy.

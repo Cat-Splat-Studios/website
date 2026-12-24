@@ -71,22 +71,124 @@
   const revealables = document.querySelectorAll(".reveal");
 
   if (revealables.length) {
+    // Once an element has arrived it gives the class back. .reveal owns the
+    // transition property while it is on, which would otherwise flatten a
+    // card's own hover transition for the rest of the visit.
+    const settle = (el) => {
+      el.classList.remove("reveal", "is-in");
+      el.style.removeProperty("--reveal-delay");
+    };
+
     if (reduceMotion) {
-      revealables.forEach((el) => el.classList.add("is-in"));
+      revealables.forEach(settle);
     } else {
       const io = new IntersectionObserver(
         (entries) => {
+          // Things that come into view together arrive one after another
+          // rather than as a block: cards in a row, rows in a list.
+          let order = 0;
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-in");
-            io.unobserve(entry.target);
+            const el = entry.target;
+            const delay = Math.min(order++, 5) * 70;
+            el.style.setProperty("--reveal-delay", delay + "ms");
+            el.classList.add("is-in");
+            io.unobserve(el);
+            // A timer, not transitionend: that event does not fire for an
+            // element whose tab is in the background when the class lands.
+            setTimeout(() => settle(el), delay + 900);
           });
         },
-        { rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.06 }
       );
 
       revealables.forEach((el) => io.observe(el));
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     Footage loops
+
+     <video data-loop> is a silent recording of something on the site running.
+     It ships with preload="none" and a poster, so a page costs nothing until
+     a clip is actually on screen. Then it plays, and it pauses again when it
+     leaves. Reduced motion, or a visitor on a data-saving connection, keeps
+     the poster and never fetches the clip at all.
+     ---------------------------------------------------------------------- */
+
+  const loops = document.querySelectorAll("video[data-loop]");
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+
+  if (loops.length && !reduceMotion && !saveData) {
+    const visible = new WeakSet();
+
+    const vio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            visible.add(video);
+            // play() rejects if the browser refuses autoplay. The poster is
+            // already showing, so there is nothing to recover.
+            const attempt = video.play();
+            if (attempt && attempt.catch) attempt.catch(() => {});
+          } else {
+            visible.delete(video);
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    loops.forEach((video) => {
+      video.muted = true;
+      vio.observe(video);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      loops.forEach((video) => {
+        if (document.hidden) video.pause();
+        else if (visible.has(video)) video.play().catch(() => {});
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Comparison slider
+
+     Two images stacked, the top one clipped to --pos. The control is a real
+     range input covering the frame, so dragging, tapping and the arrow keys
+     all come for free. All this does is copy its value into the property.
+     ---------------------------------------------------------------------- */
+
+  document.querySelectorAll("[data-compare]").forEach((box) => {
+    const range = box.querySelector('input[type="range"]');
+    if (!range) return;
+    const sync = () => box.style.setProperty("--pos", range.value + "%");
+    range.addEventListener("input", sync);
+    sync();
+  });
+
+  /* ------------------------------------------------------------------------
+     Card spotlight
+
+     A soft light follows the pointer across a card. One listener for the
+     whole page, mouse only: a finger has no hover to light.
+     ---------------------------------------------------------------------- */
+
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const card = e.target instanceof Element ? e.target.closest(".card") : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", e.clientX - rect.left + "px");
+        card.style.setProperty("--my", e.clientY - rect.top + "px");
+      },
+      { passive: true }
+    );
   }
 
   /* ------------------------------------------------------------------------

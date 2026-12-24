@@ -2,11 +2,15 @@
    Cat Splat Studios site stylesheet
    Zero dependencies. Hand-written. No build step.
 
-   Three of the four faces come straight from Sentinels of Gleamwood's in-game
-   UI theme, so the site and the game read as one brand. They carry the display
-   type, the interface chrome and the numerals. Long-form body copy uses the
-   reader's own system font, because Space Mono at paragraph length is handsome
-   and genuinely tiring to read.
+   Colour and three of the four faces come from Sentinels of Gleamwood's
+   in-game UI theme, so the site and the game read as one brand. Pixelify Sans
+   carries game titles, Space Mono the interface chrome, Pixel Operator Mono
+   the numerals. Headlines and prose use the reader's own system font, because
+   a pixel face at paragraph length is handsome and genuinely tiring to read.
+
+   The page itself is dark and quiet on purpose. The light comes from the work:
+   every project sets a tone (two colours taken from its own art) and its
+   cards, tags and glows pick that up. See "Tones" below.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -58,44 +62,72 @@
   --bg-sunk: #0a080d;
   --bg-raise: #171320;
   --bg-raise-2: #1e1929;
-  --text-bright: #efe9f5;
+  --text-bright: #f3eef8;
 
   --ember-glow: rgb(255 106 42 / 0.35);
   --ember-veil: rgb(255 106 42 / 0.08);
 
+  /* The tone a block is lit in. Ember unless a project says otherwise. */
+  --tone: var(--ember);
+  --tone-2: var(--ember-hot);
+
   /* Type */
-  /* Display and headings: the game's own face. */
   --font-display: "Pixelify Sans", "Trebuchet MS", sans-serif;
-  /* Interface chrome: eyebrows, labels, buttons, code. Short strings only. */
   --font-mono: "Space Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
-  /* Numerals, where unambiguous digits matter. */
   --font-numeric: "Pixel Operator Mono", "Space Mono", monospace;
-  /* Running prose. No download, and it is what the reader already reads in. */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
 
   /* Fluid scale, via clamp(min, preferred, max) */
-  --step--1: clamp(0.78rem, 0.75rem + 0.15vw, 0.86rem);
+  --step--1: clamp(0.8rem, 0.77rem + 0.15vw, 0.88rem);
   --step-0: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
   --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
-  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
-  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3rem);
-  --step-4: clamp(2.4rem, 1.7rem + 3.4vw, 4.5rem);
-  --step-5: clamp(3rem, 1.8rem + 6vw, 7rem);
+  --step-2: clamp(1.4rem, 1.2rem + 1vw, 1.95rem);
+  --step-3: clamp(1.85rem, 1.4rem + 2.1vw, 3.1rem);
+  --step-4: clamp(2.3rem, 1.6rem + 3.4vw, 4.4rem);
+  --step-5: clamp(2.7rem, 1.4rem + 6vw, 6.4rem);
 
   /* Rhythm */
   --gutter: clamp(1.15rem, 0.8rem + 1.8vw, 2.5rem);
-  --section-y: clamp(4rem, 2.5rem + 7vw, 9rem);
-  --measure: 66ch;
-  --shell: 1240px;
+  --section-y: clamp(4.5rem, 2.5rem + 7.5vw, 9rem);
+  --measure: 62ch;
+  --shell: 1280px;
 
-  --radius: 4px;
-  --radius-lg: 8px;
+  --radius: 6px;
+  --radius-lg: 14px;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: dark;
+}
+
+/* Tones. Two colours lifted from a project's own art, used for that project's
+   glow, tags and rules and nowhere else. They are not extra brand accents:
+   the site's own voice stays ember. */
+.tone-neon {
+  --tone: #6ef3ff;
+  --tone-2: #c7a8ff;
+}
+.tone-flux {
+  --tone: #ff58d6;
+  --tone-2: #8fb0ff;
+}
+.tone-sky {
+  --tone: #86b4ff;
+  --tone-2: #cfe0ff;
+}
+.tone-leaf {
+  --tone: #7ec88a;
+  --tone-2: #d4f3c8;
+}
+.tone-forge {
+  --tone: #35c2ff;
+  --tone-2: #f3c93f;
+}
+.tone-felt {
+  --tone: #e2b866;
+  --tone-2: #f1dca8;
 }
 
 /* --------------------------------------------------------------------------
@@ -124,10 +156,23 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--step-0);
-  line-height: 1.7;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+/* Film grain, so large flat areas of near-black do not band on cheap panels
+   and the page reads as a surface rather than a void. One tiny inline SVG,
+   tiled; it never repaints. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img,
@@ -138,7 +183,8 @@ canvas {
   max-width: 100%;
 }
 
-img {
+img,
+video {
   height: auto;
 }
 
@@ -180,25 +226,31 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
   color: var(--text-bright);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--step-4);
+  font-size: var(--step-5);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
 }
 h2 {
-  font-size: var(--step-3);
+  font-size: var(--step-4);
+  letter-spacing: -0.04em;
 }
 h3 {
   font-size: var(--step-2);
+  line-height: 1.15;
 }
 h4 {
   font-size: var(--step-1);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -207,42 +259,72 @@ p {
 
 strong {
   color: var(--text-bright);
+  font-weight: 650;
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.9em;
-  color: var(--ember-hot);
+  color: var(--tone-2);
 }
 
 .lede {
   font-size: var(--step-1);
-  line-height: 1.65;
+  line-height: 1.55;
   color: var(--text);
   max-width: var(--measure);
+}
+
+h2 + .lede {
+  margin-top: 1.15rem;
+}
+
+.lede + .dim {
+  margin-top: 0.8rem;
 }
 
 .dim {
   color: var(--text-dim);
 }
 
-.measure {
-  max-width: var(--measure);
+.small {
+  font-size: var(--step--1);
 }
 
-/* Ember-gradient display text */
+/* A game's own name, set in the game's own face. */
+.game-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+}
+
+/* Gradient display text, lit in the current tone. */
 .ember-text {
-  background: linear-gradient(
-    100deg,
-    var(--ember-hot) 0%,
-    var(--ember) 45%,
-    var(--ember-deep) 100%
-  );
+  background: linear-gradient(100deg, var(--tone-2) 0%, var(--tone) 60%, color-mix(in srgb, var(--tone) 72%, #000) 120%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  /* Fallback for the rare engine that ignores background-clip */
   -webkit-text-fill-color: transparent;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  color: var(--tone-2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--tone-2) 35%, transparent);
+  text-underline-offset: 0.3em;
+  transition:
+    color 0.2s var(--ease),
+    text-decoration-color 0.2s var(--ease);
+}
+
+.text-link:hover {
+  color: var(--text-bright);
+  text-decoration-color: currentColor;
 }
 
 /* --------------------------------------------------------------------------
@@ -257,7 +339,7 @@ code {
 }
 
 .shell-narrow {
-  max-width: 860px;
+  max-width: 900px;
 }
 
 .section {
@@ -270,8 +352,30 @@ code {
   border-block: 1px solid var(--rule);
 }
 
+/* A soft pool of the section's tone behind its content. */
+.section-lit {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.section-lit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 85% 0%, color-mix(in srgb, var(--tone) 13%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 0% 100%, color-mix(in srgb, var(--tone-2) 7%, transparent), transparent 70%);
+}
+
+.section > .shell {
+  position: relative;
+  z-index: 1;
+}
+
 .stack > * + * {
-  margin-top: var(--stack-gap, 1.25rem);
+  margin-top: var(--stack-gap, 1.1rem);
 }
 
 .grid {
@@ -282,35 +386,34 @@ code {
 /* Explicit column counts rather than auto-fit: auto-fit happily turns a
    four-card grid into 3 + 1 orphan at intermediate widths. */
 @media (min-width: 46rem) {
-  .grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .grid-3 {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .grid-2,
+  .grid-3,
   .grid-4 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 66rem) {
   .grid-3 {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .grid-4 {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .split {
   display: grid;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
 }
 
-/* Grid items default to min-width:auto, i.e. min-content. One long line in a
-   <pre> therefore widens its whole track past the viewport even though the
-   <pre> itself is set to scroll. Opting out is what makes overflow-x work. */
+.split-top {
+  align-items: start;
+}
+
+/* Grid items default to min-width:auto, i.e. min-content, so one long line
+   widens its whole track past the viewport. Opting out lets them shrink. */
 .grid > *,
 .split > * {
   min-width: 0;
@@ -318,10 +421,10 @@ code {
 
 @media (min-width: 62rem) {
   .split {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .split-wide-left {
-    grid-template-columns: 1.15fr 0.85fr;
+  .split-wide {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   }
 }
 
@@ -329,8 +432,7 @@ code {
   text-align: center;
 }
 
-.center .lede,
-.center .measure {
+.center .lede {
   margin-inline: auto;
 }
 
@@ -344,119 +446,86 @@ code {
   gap: 0.7rem;
   font-family: var(--font-mono);
   font-size: var(--step--1);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ember);
+  color: var(--tone);
   margin-bottom: 1.1rem;
 }
 
 .eyebrow::before {
   content: "";
-  width: 2rem;
+  width: 1.75rem;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--ember));
+  background: linear-gradient(90deg, transparent, var(--tone));
   flex: none;
 }
 
 .center .eyebrow::after {
   content: "";
-  width: 2rem;
+  width: 1.75rem;
   height: 1px;
-  background: linear-gradient(90deg, var(--ember), transparent);
+  background: linear-gradient(90deg, var(--tone), transparent);
   flex: none;
 }
 
 .section-head {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+.section-head h2 + .lede {
+  margin-top: 1.25rem;
+}
+
+.section-head-row > .lede {
+  margin-top: 1.15rem;
+}
+
+/* A heading on the left with its supporting line pushed right, so a section
+   opens across the full width instead of as a narrow column. */
+@media (min-width: 62rem) {
+  .section-head-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: end;
+  }
+  .section-head-row h2 + .lede,
+  .section-head-row .lede {
+    margin-top: 0;
+    justify-self: end;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   7. Ember field. The signature motif, mirroring the game's UIEmbers
-   -------------------------------------------------------------------------- */
-
-.embers {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-  mask-image: linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
-}
-
-.embers canvas {
-  width: 100%;
-  height: 100%;
-}
-
-/* Static CSS ember bed. Always present, so the page still feels alive with
-   JS disabled or motion reduced. */
-.ember-bed {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 78%, var(--ember-hot), transparent),
-    radial-gradient(1.5px 1.5px at 28% 92%, var(--ember), transparent),
-    radial-gradient(1px 1px at 44% 66%, var(--burn), transparent),
-    radial-gradient(2px 2px at 61% 88%, var(--ember), transparent),
-    radial-gradient(1px 1px at 77% 71%, var(--ember-hot), transparent),
-    radial-gradient(1.5px 1.5px at 89% 94%, var(--ember-deep), transparent),
-    radial-gradient(1px 1px at 6% 55%, var(--ember), transparent),
-    radial-gradient(1px 1px at 52% 44%, var(--burn), transparent);
-  opacity: 0.55;
-  filter: blur(0.3px);
-}
-
-/* Warm floor-glow, as if something is burning just off-screen */
-.hearth {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 70% at 50% 118%, rgb(255 106 42 / 0.22) 0%, transparent 62%),
-    radial-gradient(80% 55% at 15% 100%, rgb(255 174 58 / 0.1) 0%, transparent 60%),
-    radial-gradient(90% 60% at 85% 105%, rgb(207 90 42 / 0.12) 0%, transparent 60%);
-}
-
-.section > .shell,
-.hero > .shell {
-  position: relative;
-  z-index: 1;
-}
-
-/* --------------------------------------------------------------------------
-   8. Buttons
+   7. Buttons, tags
    -------------------------------------------------------------------------- */
 
 .btn {
-  font-family: var(--font-mono);
   --btn-bg: transparent;
   --btn-fg: var(--text-bright);
-  --btn-bd: var(--rule);
+  --btn-bd: color-mix(in srgb, var(--text) 24%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  padding: 0.85em 1.6em;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.7em 1.45em;
   font-family: var(--font-body);
   font-size: var(--step--1);
-  letter-spacing: 0.14em;
+  font-weight: 650;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-align: center;
   color: var(--btn-fg);
   background: var(--btn-bg);
   border: 1px solid var(--btn-bd);
-  border-radius: var(--radius);
+  border-radius: 100px;
   transition:
     transform 0.25s var(--ease),
     box-shadow 0.25s var(--ease),
     border-color 0.25s var(--ease),
     background-color 0.25s var(--ease),
     color 0.25s var(--ease);
-  position: relative;
-  overflow: hidden;
-  white-space: nowrap;
 }
 
 .btn:hover {
@@ -469,9 +538,10 @@ code {
 
 .btn-primary {
   --btn-bg: var(--ember);
-  --btn-fg: #14100c;
+  --btn-fg: #170d06;
   --btn-bd: var(--ember);
-  font-weight: 700;
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 60%);
+  box-shadow: 0 8px 30px -12px var(--ember-glow);
 }
 
 .btn-primary:hover {
@@ -479,200 +549,96 @@ code {
   --btn-bd: var(--ember-hot);
   box-shadow:
     0 0 0 1px var(--ember-hot),
-    0 10px 34px -8px var(--ember-glow);
+    0 14px 40px -10px var(--ember-glow);
+}
+
+.btn-ghost {
+  background: rgb(16 13 20 / 0.45);
+  backdrop-filter: blur(6px);
 }
 
 .btn-ghost:hover {
-  --btn-bd: var(--ember);
-  --btn-fg: var(--ember-hot);
-  background: var(--ember-veil);
+  --btn-bd: var(--tone);
+  --btn-fg: var(--tone-2);
+  background: color-mix(in srgb, var(--tone) 9%, rgb(16 13 20 / 0.45));
 }
 
 .btn-lg {
-  padding: 1em 2em;
+  min-height: 3.3rem;
+  padding: 0.85em 1.9em;
   font-size: var(--step-0);
 }
 
-.btn .icon {
-  transition: transform 0.25s var(--ease);
-}
-
-.btn:hover .icon {
-  transform: translateX(3px);
+/* The contact buttons carry a whole email address, which cannot wrap. At
+   full size it is ten pixels wider than a 320px screen has to give. */
+@media (max-width: 24rem) {
+  .btn-lg {
+    padding-inline: 1.2em;
+    font-size: var(--step--1);
+    letter-spacing: 0.03em;
+  }
 }
 
 .btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
+  gap: 0.8rem;
 }
 
 .center .btn-row {
   justify-content: center;
 }
 
-/* --------------------------------------------------------------------------
-   9. Cards & panels
-   -------------------------------------------------------------------------- */
-
-.panel {
-  position: relative;
-  background: var(--bg-raise);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  transition:
-    border-color 0.3s var(--ease),
-    transform 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
-.panel-hover:hover {
-  border-color: color-mix(in srgb, var(--ember) 45%, var(--rule));
-  transform: translateY(-4px);
-  box-shadow: 0 18px 50px -22px rgb(0 0 0 / 0.9);
-}
-
-/* Thin ember hairline that wipes across the top edge on hover */
-.panel-hover::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--ember), transparent);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-
-.panel-hover:hover::before {
-  opacity: 1;
-}
-
-.panel-title {
-  font-family: var(--font-display);
-  font-size: var(--step-1);
-  color: var(--text-bright);
-  margin-bottom: 0.7rem;
-}
-
-.panel p {
-  color: var(--text-dim);
-  font-size: var(--step--1);
-  line-height: 1.8;
-}
-
-/* Numbered / iconed marker used on feature and service cards */
-.marker {
+.tag {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-bottom: 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--ember) 40%, transparent);
-  border-radius: var(--radius);
-  background: var(--ember-veil);
-  color: var(--ember);
-  font-family: var(--font-numeric);
-  font-size: 1rem;
-  flex: none;
-  transition:
-    background-color 0.3s var(--ease),
-    border-color 0.3s var(--ease),
-    color 0.3s var(--ease);
-}
-
-.panel-hover:hover .marker {
-  background: color-mix(in srgb, var(--ember) 22%, transparent);
-  border-color: var(--ember);
-  color: var(--ember-hot);
-}
-
-.marker svg {
-  width: 1.35rem;
-  height: 1.35rem;
-}
-
-/* --------------------------------------------------------------------------
-   10. Badges & tags
-   -------------------------------------------------------------------------- */
-
-.badge {
+  gap: 0.45rem;
+  padding: 0.28em 0.75em;
   font-family: var(--font-mono);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35em 0.85em;
-  font-size: var(--step--1);
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: 1px solid color-mix(in srgb, var(--ember) 40%, transparent);
-  border-radius: 100px;
-  background: var(--ember-veil);
-  color: var(--ember-hot);
   white-space: nowrap;
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  background: rgb(10 8 13 / 0.72);
 }
 
-.badge-dim {
-  border-color: var(--rule);
-  background: transparent;
-  color: var(--text-dim);
+/* Something a visitor can run right now, as opposed to read about. */
+.tag-live {
+  color: var(--tone-2);
+  border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+  background: color-mix(in srgb, var(--tone) 10%, rgb(10 8 13 / 0.8));
 }
 
-.badge-live::before {
+.tag-live::before {
   content: "";
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--ember);
-  box-shadow: 0 0 0 0 var(--ember-glow);
+  background: var(--tone);
   animation: pulse 2.4s var(--ease) infinite;
 }
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(255 106 42 / 0.5);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 55%, transparent);
   }
-  70% {
-    box-shadow: 0 0 0 8px rgb(255 106 42 / 0);
-  }
+  70%,
   100% {
-    box-shadow: 0 0 0 0 rgb(255 106 42 / 0);
+    box-shadow: 0 0 0 8px transparent;
   }
 }
 
 /* --------------------------------------------------------------------------
-   11. Stat tiles
-   -------------------------------------------------------------------------- */
-
-.stat {
-  border-left: 2px solid color-mix(in srgb, var(--ember) 50%, transparent);
-  padding-left: 1.1rem;
-}
-
-.stat-num {
-  display: block;
-  font-family: var(--font-numeric);
-  font-size: var(--step-3);
-  line-height: 1;
-  color: var(--ember-hot);
-  letter-spacing: 0.02em;
-}
-
-.stat-label {
-  font-family: var(--font-mono);
-  display: block;
-  margin-top: 0.5rem;
-  font-size: var(--step--1);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-/* --------------------------------------------------------------------------
-   12. Header / nav
+   8. Header / nav
    -------------------------------------------------------------------------- */
 
 .site-header {
@@ -688,9 +654,33 @@ code {
 }
 
 .site-header.is-stuck {
-  background: rgb(16 13 20 / 0.82);
-  backdrop-filter: blur(14px) saturate(1.3);
+  background: rgb(13 10 17 / 0.78);
+  backdrop-filter: blur(16px) saturate(1.4);
   border-bottom-color: var(--rule);
+}
+
+/* How far down the page you are, as a hairline under the header. It is a
+   scroll-driven animation, so there is no script behind it, and browsers
+   without the feature simply do not draw it. */
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ember-deep), var(--ember-hot));
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: header-progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes header-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
 }
 
 .site-header .shell {
@@ -698,25 +688,21 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: clamp(0.75rem, 0.4rem + 1.6vw, 1.5rem);
-  height: 4.75rem;
+  height: 4.5rem;
 }
 
-/* The wordmark is a 7.3:1 lockup, so at 2.5rem tall it is ~294px wide,
-   which is more than a 375px viewport can spare next to a menu button. It shrinks first. */
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   min-width: 0;
   flex: 0 1 auto;
 }
 
 /* Scale with the viewport rather than stepping at one breakpoint. At a fixed
    2rem tall the 7.34:1 wordmark is 235px, which plus the 44px button and the
-   gap overflows a 320px screen by ~33px. That went unnoticed because body has
-   overflow-x: hidden to clip it. */
+   gap overflows a 320px screen. */
 .brand img {
-  height: clamp(1.5rem, 1rem + 2.2vw, 2.5rem);
+  height: clamp(1.45rem, 1rem + 2vw, 2.2rem);
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -725,29 +711,29 @@ code {
 }
 
 .brand:hover img {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
 .nav {
   display: none;
   align-items: center;
-  gap: clamp(1.2rem, 2.5vw, 2.25rem);
+  gap: clamp(1.1rem, 2.2vw, 2.1rem);
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 58rem) {
   .nav {
     display: flex;
   }
 }
 
 .nav a {
-  font-family: var(--font-mono);
   position: relative;
+  padding-block: 0.4rem;
+  font-family: var(--font-mono);
   font-size: var(--step--1);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-dim);
-  padding-block: 0.4rem;
   transition: color 0.25s var(--ease);
 }
 
@@ -774,20 +760,21 @@ code {
 }
 
 .nav a[aria-current="page"] {
-  color: var(--ember);
+  color: var(--ember-hot);
 }
 
 .nav-cta {
   display: none;
+  min-height: 2.5rem;
+  white-space: nowrap;
 }
 
-@media (min-width: 68rem) {
+@media (min-width: 72rem) {
   .nav-cta {
     display: inline-flex;
   }
 }
 
-/* Mobile menu */
 /* flex:none is load-bearing. Without it the flex row shrinks the button to
    ~18px wide, well under the 44px minimum touch target. */
 .menu-toggle {
@@ -810,7 +797,7 @@ code {
   background: var(--ember-veil);
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 58rem) {
   .menu-toggle {
     display: none;
   }
@@ -822,10 +809,7 @@ code {
   height: 1.35rem;
 }
 
-.menu-toggle .icon-close {
-  display: none;
-}
-
+.menu-toggle .icon-close,
 .menu-toggle[aria-expanded="true"] .icon-open {
   display: none;
 }
@@ -851,9 +835,8 @@ code {
 }
 
 /* A 0fr row still contains focusable links. Without visibility:hidden the
-   closed menu stays in the tab order and in the accessibility tree, so a
-   keyboard user tabs into four invisible links. The delayed transition lets
-   the close animation finish before it is pulled from the tree. */
+   closed menu stays in the tab order and in the accessibility tree. The
+   delayed transition lets the close animation finish first. */
 .mobile-nav > div {
   min-height: 0;
   overflow: hidden;
@@ -887,11 +870,11 @@ code {
 }
 
 .mobile-nav a {
-  font-family: var(--font-mono);
   display: block;
   padding: 0.9rem 0;
+  font-family: var(--font-mono);
   font-size: var(--step-0);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-dim);
   border-bottom: 1px solid var(--rule);
@@ -900,18 +883,16 @@ code {
 
 .mobile-nav a:hover,
 .mobile-nav a[aria-current="page"] {
-  color: var(--ember);
+  color: var(--ember-hot);
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 58rem) {
   .mobile-nav {
     display: none;
   }
 }
 
-/* Skip link */
 .skip {
-  font-family: var(--font-mono);
   position: absolute;
   left: 50%;
   top: 0;
@@ -920,6 +901,7 @@ code {
   padding: 0.75rem 1.25rem;
   background: var(--ember);
   color: #14100c;
+  font-family: var(--font-mono);
   font-size: var(--step--1);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -927,13 +909,12 @@ code {
   transition: translate 0.2s var(--ease);
 }
 
-/* :focus, not :focus-visible. A skip link must appear for any focus, and
-   some browsers do not treat a programmatic tab into it as "visible". */
+/* :focus, not :focus-visible. A skip link must appear for any focus. */
 .skip:focus {
   translate: -50% 0;
 }
 
-/* Visually hidden, still announced. Used to disambiguate repeated link text. */
+/* Visually hidden, still announced. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -947,536 +928,1141 @@ code {
 }
 
 /* --------------------------------------------------------------------------
-   13. Hero
+   9. Atmosphere: glows, the drafting grid, the ember field
    -------------------------------------------------------------------------- */
 
-.hero {
+/* Warm floor-glow, as if something is burning just off-screen. */
+.hearth {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 50% 118%, color-mix(in srgb, var(--tone) 22%, transparent) 0%, transparent 62%),
+    radial-gradient(80% 55% at 12% 100%, color-mix(in srgb, var(--tone-2) 10%, transparent) 0%, transparent 60%),
+    radial-gradient(90% 60% at 88% 105%, color-mix(in srgb, var(--tone) 12%, transparent) 0%, transparent 60%);
+}
+
+/* A drafting grid that fades out toward the text. Pure CSS, so the other
+   pages keep the circuit-board feel of the home page without running
+   anything. */
+.gridlines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--tone) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--tone) 14%, transparent) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(90% 100% at 88% 0%, #000 0%, rgb(0 0 0 / 0.45) 40%, transparent 72%);
+  mask-image: radial-gradient(90% 100% at 88% 0%, #000 0%, rgb(0 0 0 / 0.45) 40%, transparent 72%);
+}
+
+.embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 15%, #000 70%, transparent);
+}
+
+.embers canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   10. Home hero: the live board
+   -------------------------------------------------------------------------- */
+
+.hero-home {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: min(92svh, 54rem);
-  padding-block: clamp(7rem, 14vh, 11rem) var(--section-y);
+  min-height: min(100svh, 60rem);
+  padding-block: 8rem 7.5rem;
   overflow: hidden;
   isolation: isolate;
 }
 
-.hero-sub {
-  min-height: auto;
-  padding-block: clamp(8rem, 18vh, 12rem) var(--section-y);
+/* hero.js draws the solver's board into this. The mask keeps it off the
+   headline: full strength on the right, gone by the time it reaches the copy. */
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(95% 100% at 88% 40%, #000 0%, rgb(0 0 0 / 0.75) 38%, rgb(0 0 0 / 0.18) 62%, transparent 80%);
+  mask-image: radial-gradient(95% 100% at 88% 40%, #000 0%, rgb(0 0 0 / 0.75) 38%, rgb(0 0 0 / 0.18) 62%, transparent 80%);
 }
 
-/* Vignette so the ember field never fights the text */
-.hero::after {
+.hero-home::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 9rem;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--bg-sunk));
+}
+
+.hero-home > .shell {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-copy {
+  max-width: 54rem;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.7rem, 1.2rem + 5vw, 5.6rem);
+  margin-bottom: 1.75rem;
+}
+
+.hero-copy .lede {
+  max-width: 34rem;
+}
+
+.hero-copy .btn-row {
+  margin-top: 2.25rem;
+}
+
+/* The caption that says what the backdrop is. Hidden until hero.js has
+   something running, so it never describes a board that is not there. */
+.hero-hud {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 1.6rem;
+  z-index: 3;
+}
+
+.hero-hud[hidden] {
+  display: none;
+}
+
+.hero-hud .shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.hud-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+
+.hud-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--perfect);
+  box-shadow: 0 0 10px var(--perfect);
+}
+
+.hud-stat {
+  color: var(--ember-hot);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.3em 0.9em;
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  color: var(--text);
+  background: rgb(10 8 13 / 0.7);
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.hud-btn:hover {
+  border-color: var(--ember);
+  color: var(--ember-hot);
+}
+
+@media (max-width: 52rem) {
+  /* Stacked, with the caption in the flow under the buttons. Pinned to the
+     bottom edge it wraps to three lines on a phone and lands on top of them. */
+  .hero-home {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding-block: 7rem 3rem;
+  }
+  .hero-hud {
+    position: relative;
+    inset: auto;
+    margin-top: 2.25rem;
+  }
+  /* On a phone the board would sit behind the copy, so it is dimmed and kept
+     to the top of the hero, where the headline is not. */
+  .hero-field {
+    opacity: 0.65;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 32%, transparent 58%);
+    mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 32%, transparent 58%);
+  }
+  .hero-hud .shell {
+    justify-content: flex-start;
+  }
+  .hud-live {
+    flex-basis: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Page hero (every page but the home page)
+   -------------------------------------------------------------------------- */
+
+.page-hero {
+  position: relative;
+  padding-block: clamp(8.5rem, 16vh, 11.5rem) clamp(3.5rem, 7vw, 6rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-hero > .shell {
+  position: relative;
+  z-index: 2;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.6rem, 1.5rem + 4.8vw, 5.6rem);
+  margin-bottom: 1.6rem;
+}
+
+.page-hero .lede + p {
+  margin-top: 1rem;
+  max-width: var(--measure);
+}
+
+.page-hero .btn-row {
+  margin-top: 2.1rem;
+}
+
+.page-hero-center h1 {
+  margin-inline: auto;
+}
+
+.page-hero-center .logo-mark {
+  margin-bottom: 2rem;
+}
+
+/* Copy on the left, a piece of the work on the right. */
+.page-hero-media {
+  margin-top: 2.75rem;
+}
+
+@media (min-width: 62rem) {
+  .page-hero-split > .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .page-hero-split h1 {
+    font-size: clamp(2.7rem, 1.2rem + 4vw, 4.8rem);
+  }
+  .page-hero-media {
+    margin-top: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Media: frames, footage loops, the comparison slider
+   -------------------------------------------------------------------------- */
+
+.media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--tone) 24%, var(--rule));
+  background: var(--bg-sunk);
+  box-shadow:
+    0 40px 90px -50px color-mix(in srgb, var(--tone) 60%, transparent),
+    0 30px 60px -40px rgb(0 0 0 / 0.9);
+}
+
+.media > img,
+.media > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.media-5x4 {
+  aspect-ratio: 5 / 4;
+}
+
+.media-1x1 {
+  aspect-ratio: 1;
+}
+
+/* A caption sits outside the rounded frame, which would otherwise clip it. */
+.figure {
+  margin: 0;
+}
+
+.figure figcaption {
+  margin-top: 0.85rem;
+  font-size: var(--step--1);
+  color: var(--text-dim);
+}
+
+/* Two pictures of different shapes, side by side at the same height. Each
+   figure states its own aspect ratio as --ar and takes that share of the
+   row, which is all it takes for the heights to come out equal. */
+.figure-pair {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2rem);
+}
+
+@media (min-width: 52rem) {
+  .figure-pair {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .figure-pair > * {
+    flex: var(--ar, 1.6) 1 0;
+    min-width: 0;
+  }
+}
+
+/* The corner label on a piece of footage. */
+.media-label {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 2;
+}
+
+/* Two renders of one frame, with a handle to wipe between them. The top image
+   is clipped to --pos. The control is a real range input laid invisibly over
+   the whole frame, so it works with a mouse, a finger and the arrow keys. */
+.compare {
+  --pos: 50%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--tone) 24%, var(--rule));
+  background: var(--bg-sunk);
+  box-shadow: 0 40px 90px -50px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+
+.compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare-top {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  translate: -1px 0;
+  background: #fff;
+  box-shadow: 0 0 18px rgb(255 255 255 / 0.6);
+  pointer-events: none;
+}
+
+.compare-handle::after {
+  content: "\2194";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  background: rgb(16 13 20 / 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.compare-tag {
+  position: absolute;
+  bottom: 0.75rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.compare-tag-a {
+  left: 0.75rem;
+}
+
+.compare-tag-b {
+  right: 0.75rem;
+}
+
+.compare input[type="range"] {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare:has(input:focus-visible) {
+  outline: 2px solid var(--ember-hot);
+  outline-offset: 3px;
+}
+
+/* Words that only make sense once a script is running. */
+.no-js .js-only {
+  display: none;
+}
+
+.clip-note {
+  margin-top: 1.25rem;
+}
+
+.section-actions {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Space between the stacked blocks of one long section. */
+.block-gap {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.facts-note + .block-gap {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* --------------------------------------------------------------------------
+   13. Cards
+   -------------------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule);
+  background: linear-gradient(180deg, var(--bg-raise), color-mix(in srgb, var(--bg-raise) 55%, var(--bg-sunk)));
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+a.card:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--tone) 50%, var(--rule));
+  box-shadow:
+    0 34px 70px -42px color-mix(in srgb, var(--tone) 75%, transparent),
+    0 24px 50px -30px rgb(0 0 0 / 0.9);
+}
+
+/* A light that follows the pointer across the card. site.js writes --mx and
+   --my; without it the gradient simply sits out of sight. */
+.card::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(
-    75% 60% at 50% 45%,
-    transparent 0%,
-    rgb(16 13 20 / 0.55) 78%,
-    var(--bg) 100%
-  );
+  background: radial-gradient(22rem circle at var(--mx, -40rem) var(--my, -40rem), color-mix(in srgb, var(--tone) 15%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
 }
 
-.hero > .shell {
+.card:hover::before {
+  opacity: 1;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-sunk);
+  border-bottom: 1px solid var(--rule);
+}
+
+.card-media > img,
+.card-media > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+
+a.card:hover .card-media > img,
+a.card:hover .card-media > video {
+  transform: scale(1.035);
+}
+
+.card-media .tag {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
   z-index: 2;
 }
 
-/* Layered treeline silhouette, purely decorative */
-.grove {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 1;
-  height: clamp(9rem, 26vh, 17rem);
-  pointer-events: none;
-}
-
-.grove svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* Three depths. Each is only a few points lighter than the one behind it.
-   The silhouette should read as distance, not as three grey bands. */
-.grove-far {
-  fill: #17121f;
-}
-
-.grove-mid {
-  fill: #0d0a13;
-}
-
-.grove-near {
-  fill: #050409;
-}
-
-/* Hero title lockup */
-.hero-inner {
-  max-width: 46rem;
-}
-
-.hero-inner h1 {
-  margin-bottom: 1.5rem;
-}
-
-.hero-inner p + p {
-  margin-top: 0.9rem;
-}
-
-.hero-inner .btn-row {
-  margin-top: 2.25rem;
-}
-
-.hero-title {
+.card-body {
   display: flex;
   flex-direction: column;
-  margin-bottom: 1.5rem;
+  flex: 1;
+  gap: 0.7rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
 }
 
-.hero-title-sm {
+.card-body h3 {
+  font-size: var(--step-2);
+}
+
+.card-body h3.game-display {
+  font-size: calc(var(--step-2) * 1.12);
+}
+
+.card-body h4 {
   font-size: var(--step-1);
-  letter-spacing: 0.3em;
+}
+
+.card-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text-dim);
-  margin-bottom: 0.35em;
+  color: var(--tone);
 }
 
-.hero-title-lg {
-  font-size: var(--step-5);
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  /* The ember gradient can't carry a glow, so paint one behind the glyphs. */
-  filter: drop-shadow(0 0 28px rgb(255 106 42 / 0.28));
-}
-
-.hero-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: 2rem;
-  font-size: var(--step--1);
-}
-
-/* Three edge kinds, told apart by dash pattern rather than by colour alone,
-   so the distinction survives a greyscale print and colour blindness. */
-
-/* Closing CTA band */
-.section-cta {
-  position: relative;
-  overflow: hidden;
-  border-top: 1px solid var(--rule);
-  background: var(--bg-sunk);
-}
-
-.section-cta .btn-row {
-  margin-top: 2rem;
-}
-
-/* --------------------------------------------------------------------------
-   14. Scroll reveal
-   -------------------------------------------------------------------------- */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition:
-    opacity 0.7s var(--ease-out),
-    transform 0.7s var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* If JS never runs, nothing should stay invisible. */
-.no-js .reveal {
-  opacity: 1;
-  transform: none;
-}
-
-/* --------------------------------------------------------------------------
-   14b. Page components
-   -------------------------------------------------------------------------- */
-
-/* Big game-title lockup */
-.title-lockup {
-  font-size: var(--step-4);
-  line-height: 1;
-  filter: drop-shadow(0 0 24px rgb(255 106 42 / 0.22));
-}
-
-/* A game's own title art, used in place of a text heading. The alt text carries
-   the heading for assistive tech and search. */
-/* No font-size:0 here. If the image fails to load, the alt text is the
-   heading, and it has to be readable. Images are display:block in the reset,
-   so there is no inline whitespace gap to suppress. */
-.lockup-img img {
-  width: min(28rem, 100%);
-  height: auto;
-}
-
-/* Studio mark. The source art is black ink on transparency, which is invisible
-   on this background, so use its alpha as a mask and paint ember through it. */
-.logo-mark {
-  width: min(13rem, 40vw);
-  aspect-ratio: 900 / 700;
-  margin-bottom: 2rem;
-  background: linear-gradient(150deg, var(--ember-hot), var(--ember) 55%, var(--ember-deep));
-  -webkit-mask: url("../img/cat-splat-logo.webp") center / contain no-repeat;
-  mask: url("../img/cat-splat-logo.webp") center / contain no-repeat;
-  filter: drop-shadow(0 0 22px rgb(255 106 42 / 0.25));
-}
-
-/* Framed imagery */
-.framed {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  background: var(--bg-sunk);
-}
-
-.photo-figure {
-  margin: 0;
-  max-width: 46rem;
-}
-
-.photo-figure figcaption {
-  margin-top: 1rem;
-  font-size: var(--step--1);
-  color: var(--text-dim);
-}
-
-/* Inline outbound link */
-.link-out {
+/* The call to action sits at the foot of the card however tall its
+   neighbours make it. */
+.card-cta {
   display: inline-flex;
+  gap: 0.45em;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-weight: 650;
+  color: var(--tone-2);
+}
+
+.card-cta::after {
+  content: "\2192";
+  transition: transform 0.25s var(--ease);
+}
+
+a.card:hover .card-cta::after {
+  transform: translateX(4px);
+}
+
+/* A card with no picture: a coloured top edge does the work instead. */
+.card-plain {
+  border-top: 2px solid color-mix(in srgb, var(--tone) 70%, transparent);
+}
+
+.card-body > .text-link {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  align-self: flex-start;
+}
+
+.card-num {
+  font-family: var(--font-numeric);
+  font-size: 1rem;
+  color: var(--tone);
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   14. Feature rows: one project, picture and words side by side
+   -------------------------------------------------------------------------- */
+
+.feature {
+  display: grid;
+  gap: clamp(1.75rem, 4.5vw, 4.5rem);
   align-items: center;
-  gap: 0.45rem;
-  margin-top: 1.25rem;
-  font-size: var(--step--1);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ember);
-  border-bottom: 1px solid transparent;
-  transition:
-    color 0.25s var(--ease),
-    border-color 0.25s var(--ease);
 }
 
-.link-out:hover {
-  color: var(--ember-hot);
-  border-bottom-color: currentColor;
+.feature + .feature {
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
 }
 
-/* Vertical stat column */
-.stat-stack {
-  display: grid;
-  gap: 1.75rem;
-}
-
-/* Proof strip */
-.proof-strip {
-  --grid-gap: 2rem;
-}
-
-/* Capability cards */
-.cap-list {
-  display: grid;
-  gap: 1.5rem;
+.feature > * {
+  min-width: 0;
 }
 
 @media (min-width: 62rem) {
-  .cap-list {
-    grid-template-columns: repeat(2, 1fr);
+  .feature {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .feature-flip > :first-child {
+    order: 2;
   }
 }
 
-.cap p {
-  color: var(--text);
-  font-size: var(--step-0);
+.feature-copy h2,
+.feature-copy h3 {
+  font-size: var(--step-3);
+  margin-bottom: 1rem;
 }
 
-.proof {
-  margin-top: 1.35rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-  font-size: var(--step--1) !important;
-  color: var(--text-dim) !important;
-  line-height: 1.8;
+.feature-copy .game-display {
+  font-size: calc(var(--step-3) * 1.08);
 }
 
-.proof-tag {
-  font-family: var(--font-mono);
-  display: inline-block;
-  margin-right: 0.6rem;
-  font-size: 0.72em;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ember);
+.feature-copy p + p {
+  margin-top: 0.9rem;
 }
 
-/* Backend seam diagram */
-.seamfig {
-  margin: 0;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  background: var(--bg-raise);
-  padding: clamp(1.25rem, 3vw, 2rem);
+.feature-copy .tags {
+  margin-bottom: 1.25rem;
 }
 
-.seam-row {
-  display: grid;
-  align-items: center;
-  gap: 0.75rem;
-  grid-template-columns: 1fr;
-  padding-block: 0.85rem;
-  border-bottom: 1px solid var(--rule);
-  text-align: center;
+.feature-copy .btn-row,
+.feature-copy > .text-link {
+  margin-top: 1.6rem;
 }
 
-@media (min-width: 46rem) {
-  .seam-row {
-    grid-template-columns: 1fr auto 1fr;
-    text-align: left;
-  }
-}
-
-.seam-row:last-of-type {
-  border-bottom: 0;
-}
-
-.seam-side {
-  font-size: var(--step--1);
-  color: var(--text-dim);
-}
-
-.seam-bar {
-  font-family: var(--font-mono);
-  padding: 0.5em 1.1em;
-  border: 1px solid var(--ember);
-  border-radius: var(--radius);
-  background: var(--ember-veil);
-  color: var(--ember-hot);
-  font-size: var(--step--1);
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-
-.seam-impl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-}
-
-@media (min-width: 46rem) {
-  .seam-impl {
-    justify-content: flex-end;
-  }
-}
-
-.seam-impl span {
-  padding: 0.25em 0.7em;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--bg-sunk);
-  color: var(--text);
-  font-size: var(--step--1);
-}
-
-.seamfig figcaption {
-  margin-top: 1.35rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-  font-size: var(--step--1);
-  color: var(--text-dim);
-  line-height: 1.8;
-}
-
-/* Yes / no ledgers */
-.ledger-list {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 1.5rem;
-}
-
-.ledger-list li {
-  position: relative;
-  padding-left: 1.9rem;
-  font-size: var(--step--1);
-  line-height: 1.75;
-  color: var(--text-dim);
-}
-
-.ledger-list li::before {
-  position: absolute;
-  left: 0;
-  top: 0.1em;
-  font-family: var(--font-mono);
-}
-
-.ledger-yes li::before {
-  content: "+";
-  color: var(--perfect);
-}
-
-.ledger-no li::before {
-  content: "\2212";
-  color: var(--ember-deep);
-}
-
-.ledger-list strong {
+/* The one-line pitch under a project's name. Not a heading: the name is. */
+.feature-tagline {
+  margin-bottom: 1rem;
+  font-size: var(--step-2);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   color: var(--text-bright);
 }
 
-/* Honesty cards */
-.claim {
-  border-left: 2px solid var(--ember-deep);
+.feature-copy h2 + .feature-tagline,
+.feature-copy h3 + .feature-tagline {
+  font-size: var(--step-1);
+  color: var(--tone-2);
+}
+
+.feature-notes {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+/* A title plate for a game with no art we are willing to show yet. The plate
+   is honest about that: it is type on a lit ground, not a mock screenshot. */
+.plate {
+  position: relative;
+  display: grid;
+  align-content: end;
+  aspect-ratio: 16 / 10;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, var(--rule));
+  background:
+    radial-gradient(90% 80% at 85% 110%, color-mix(in srgb, var(--tone) 36%, transparent), transparent 65%),
+    radial-gradient(60% 60% at 10% 100%, color-mix(in srgb, var(--tone-2) 16%, transparent), transparent 65%),
+    linear-gradient(160deg, var(--bg-raise-2), var(--bg-sunk));
+  box-shadow: 0 40px 90px -50px color-mix(in srgb, var(--tone) 60%, transparent);
+  isolation: isolate;
+}
+
+.plate .embers {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%);
+  mask-image: linear-gradient(180deg, transparent, #000 30%);
+}
+
+.plate > :not(.embers) {
+  position: relative;
+  z-index: 1;
+}
+
+.plate-title {
+  font-size: clamp(2.2rem, 1.2rem + 4.4vw, 4.6rem);
+  color: var(--text-bright);
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--tone) 45%, transparent));
+}
+
+/* No embers and a cooler ground, for something we are not showing yet. */
+.plate-quiet {
+  aspect-ratio: 16 / 9;
+  border-style: dashed;
+}
+
+.plate-meta {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
 }
 
 /* --------------------------------------------------------------------------
-   Engine roadmap
-
-   Deliberately quieter than the "working today" ledger above it. Unbuilt work
-   should never out-shout shipped work on a page a client is buying from, so
-   this reads as a dim track with ember markers rather than as feature cards.
+   15. Small pieces: notes, facts, steps, lists
    -------------------------------------------------------------------------- */
 
-.roadmap-head {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-  margin-bottom: 2rem;
-  padding-top: 2.25rem;
+.notes {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 46rem) {
+  .notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 66rem) {
+  .notes-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.note {
+  position: relative;
+  min-width: 0;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
 }
 
-.roadmap-head h3 {
-  margin-bottom: 0.75rem;
-}
-
-.roadmap {
-  display: grid;
-  gap: 0;
-  position: relative;
-}
-
-.roadmap-item {
-  position: relative;
-  padding: 1.75rem 0 1.75rem 2.25rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.roadmap-item:last-child {
-  border-bottom: 0;
-}
-
-/* The connecting track, drawn behind the markers. */
-.roadmap-item::before {
+.note::before {
   content: "";
   position: absolute;
-  left: 5px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
+  top: -1px;
+  left: 0;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--tone);
+}
+
+.note h3,
+.note h4 {
+  font-size: var(--step-1);
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+
+.note p + p,
+.note p + ul,
+.note ul + p {
+  margin-top: 0.8rem;
+}
+
+.note .text-link {
+  margin-top: 0.9rem;
+}
+
+@media (min-width: 46rem) {
+  .note-wide {
+    grid-column: 1 / -1;
+  }
+  .note-wide p {
+    max-width: 80ch;
+  }
+}
+
+/* Numbers a page can stand behind. Each band says where its figures came
+   from, in words, right under them. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
   background: var(--rule);
 }
 
-.roadmap-item:first-child::before {
-  top: 1.75rem;
+@media (min-width: 56rem) {
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .facts-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.roadmap-item:last-child::before {
-  bottom: calc(100% - 2.5rem);
+.fact {
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  background: var(--bg-raise);
 }
 
-/* Hollow marker, because none of these is done. A filled one would read as
-   shipped next to the solid dots used elsewhere on the site. */
-.roadmap-item::after {
+.fact-num {
+  display: block;
+  font-family: var(--font-numeric);
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+  line-height: 1;
+  color: var(--tone-2);
+  letter-spacing: 0.01em;
+}
+
+.fact-label {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.facts-note {
+  margin-top: 0.9rem;
+  font-size: var(--step--1);
+  color: var(--text-dim);
+}
+
+/* Numbered steps in a row. */
+.flow {
+  display: grid;
+  gap: 1rem;
+  counter-reset: flow;
+}
+
+@media (min-width: 56rem) {
+  .flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.flow li {
+  counter-increment: flow;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule);
+  background: var(--bg-raise);
+}
+
+.flow li::before {
+  content: "0" counter(flow);
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-numeric);
+  color: var(--tone);
+  letter-spacing: 0.1em;
+}
+
+.flow strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+}
+
+/* Plain lists with a tone-coloured marker. */
+.ticks {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.ticks li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.ticks li::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 2.05rem;
-  width: 11px;
-  height: 11px;
-  border: 2px solid var(--ember-deep);
-  border-radius: 50%;
+  left: 0.15rem;
+  top: 0.62em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 1px;
+  background: var(--tone);
+  transform: rotate(45deg);
+}
+
+/* What is built, and what is not yet. The second box is deliberately the
+   quieter of the two: unbuilt work should never out-shout working code. */
+.ledger {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+@media (min-width: 56rem) {
+  .ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ledger > div {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule);
+  background: var(--bg-raise);
+}
+
+.ledger h3 {
+  font-size: var(--step-1);
+  margin-bottom: 1rem;
+}
+
+.ledger > .ledger-next {
+  background: transparent;
+  border-style: dashed;
+}
+
+.ledger-next .ticks li::before {
+  background: transparent;
+  border: 1px solid var(--text-dim);
+}
+
+.ledger-next li {
+  color: var(--text-dim);
+}
+
+.ledger-next li strong {
+  color: var(--text);
+}
+
+/* What has changed lately: a month, a headline, a line and a link per row. */
+.log {
+  border-top: 1px solid var(--rule);
+}
+
+.log li {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.log-when {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.log h3 {
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.log p {
+  color: var(--text-dim);
+}
+
+@media (min-width: 56rem) {
+  .log li {
+    grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+    align-items: baseline;
+  }
+}
+
+/* Keyboard controls and similar two-column definitions. */
+/* fit-content caps the key column at under half the row. A plain max-content
+   column lets the longest key ("Arrows and Enter, or the mouse") take nearly
+   all of a phone's width and leaves its description 9px to wrap in. */
+.controls {
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.controls dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--tone-2);
+  padding-top: 0.15em;
+}
+
+/* --------------------------------------------------------------------------
+   16. A game hosted on its own page
+   -------------------------------------------------------------------------- */
+
+/* Nothing loads until Play: the frame holds a start panel, and game-frame.js
+   swaps in an iframe of the game's page and adds .is-playing. Until then the
+   start panel sets the height. The width cap keeps the whole 16:9 picture
+   under the fixed header once the game is in. */
+.game-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, calc((100svh - 8rem) * 16 / 9));
+  margin-inline: auto;
+  scroll-margin-bottom: 1rem;
+  overflow: hidden;
   background: var(--bg-sunk);
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--rule));
+  border-radius: var(--radius-lg);
+  box-shadow: 0 50px 110px -60px color-mix(in srgb, var(--tone) 70%, transparent);
 }
 
-.roadmap-status {
-  font-family: var(--font-mono);
+.game-frame.is-playing {
+  aspect-ratio: 16 / 9;
+}
+
+/* A still from the game behind the start panel, dimmed so the warning and the
+   button stay the things you read. */
+.game-frame-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+}
+
+/* Absolute, so the iframe's default 150px height cannot stretch the box. */
+.game-frame iframe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: #000;
+}
+
+.game-start {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 44rem;
+  padding: clamp(2rem, 6vw, 5rem) var(--gutter);
+  text-align: center;
+  /* A pool of dark behind the words, so the still never runs a bright line
+     through the warning. */
+  background: radial-gradient(closest-side, rgb(10 8 13 / 0.9) 40%, transparent);
+}
+
+.game-warning {
+  max-width: 34rem;
   font-size: var(--step--1);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ember-deep);
-  margin-bottom: 0.5rem;
 }
 
-.roadmap-item h4 {
+/* Shown only to visitors who ask for reduced motion, since the game itself
+   cannot honour it. */
+.motion-pref {
+  display: none;
   color: var(--text-bright);
-  margin-bottom: 0.7rem;
 }
 
-.roadmap-item > p:not(.roadmap-status):not(.roadmap-why) {
-  color: var(--text-dim);
-  font-size: var(--step--1);
-  line-height: 1.8;
-  max-width: var(--measure);
+@media (prefers-reduced-motion: reduce) {
+  .motion-pref {
+    display: inline;
+  }
 }
 
-.roadmap-why {
-  margin-top: 1rem;
-  padding-left: 0.9rem;
-  border-left: 2px solid color-mix(in srgb, var(--juggle) 45%, transparent);
-  font-size: var(--step--1);
-  line-height: 1.75;
-  color: var(--text-dim);
-  max-width: var(--measure);
-}
-
-.roadmap-why-tag {
-  font-family: var(--font-mono);
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 0.78em;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--juggle);
-}
-
-/* Team members */
-/* Avatar, name and role centre; the bio stays left-aligned because centred
-   multi-line body copy is genuinely harder to read. */
-.member {
+.game-after {
+  margin-top: 1.5rem;
   text-align: center;
 }
 
-.member > p:not(.member-role) {
-  text-align: left;
+.game-after .text-link {
+  margin-top: 0.5rem;
 }
 
-.member-role {
+.game-info {
+  --grid-gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+
+.game-info h3 {
+  font-size: var(--step-1);
+  margin-bottom: 0.9rem;
+}
+
+.credits {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.credits h3 {
+  font-size: var(--step-1);
+  margin-bottom: 0.75rem;
+}
+
+.credits blockquote {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--tone);
+  max-width: var(--measure);
   font-family: var(--font-mono);
-  margin-top: -0.3rem;
-  margin-bottom: 1rem;
-  font-size: var(--step--1) !important;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ember) !important;
+  font-size: var(--step--1);
+}
+
+.credits blockquote p + p {
+  margin-top: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   17. About
+   -------------------------------------------------------------------------- */
+
+/* The stacked logo ships as black ink on transparency, which is invisible on
+   this background, so use its alpha as a mask and paint ember through it. */
+.logo-mark {
+  width: min(24rem, 72vw);
+  aspect-ratio: 900 / 700;
+  margin-inline: auto;
+  background: linear-gradient(150deg, var(--ember-hot), var(--ember) 55%, var(--ember-deep));
+  -webkit-mask: url("../img/cat-splat-logo.webp") center / contain no-repeat;
+  mask: url("../img/cat-splat-logo.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0 30px rgb(255 106 42 / 0.3));
+}
+
+.member-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.member-head h3 {
+  font-size: var(--step-1);
 }
 
 .avatar,
 .sigil {
-  width: 7rem;
-  height: 7rem;
-  margin: 0 auto 1.25rem;
+  flex: none;
+  width: 4.25rem;
+  height: 4.25rem;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--ember) 40%, var(--rule));
+  border: 1px solid color-mix(in srgb, var(--ember) 45%, var(--rule));
   object-fit: cover;
 }
 
@@ -1484,79 +2070,94 @@ code {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 50% 120%, rgb(255 106 42 / 0.28), transparent 70%),
+    radial-gradient(circle at 50% 120%, rgb(255 106 42 / 0.3), transparent 70%),
     var(--bg-sunk);
 }
 
 .sigil span {
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   letter-spacing: 0.06em;
   color: var(--ember-hot);
 }
 
-/* Mission statement */
+.member-role {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
 .mission {
   font-size: var(--step-2);
-  line-height: 1.55;
-  font-family: var(--font-display);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   color: var(--text-bright);
 }
 
-/* 404 */
+/* --------------------------------------------------------------------------
+   18. Closing band, 404, footer
+   -------------------------------------------------------------------------- */
+
+.section-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-top: 1px solid var(--rule);
+  background: var(--bg-sunk);
+}
+
+.section-cta h2 {
+  margin-bottom: 1.25rem;
+}
+
+.section-cta .btn-row {
+  margin-top: 2.25rem;
+}
+
+.section-cta .small {
+  margin-top: 1.25rem;
+}
+
 .notfound {
-  max-width: 40rem;
-  margin-inline: auto;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding-block: 8rem 5rem;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+
+.notfound > .shell {
+  position: relative;
+  z-index: 1;
+}
+
+.notfound h1 {
+  font-size: var(--step-4);
+  max-width: none;
+  margin-bottom: 1.25rem;
+}
+
+.notfound .btn-row {
+  margin-top: 2rem;
 }
 
 .code-404 {
   font-family: var(--font-display);
-  font-size: var(--step-5);
-  line-height: 1;
-  margin-bottom: 1rem;
-  filter: drop-shadow(0 0 28px rgb(255 106 42 / 0.3));
+  font-size: clamp(6rem, 3rem + 16vw, 14rem);
+  line-height: 0.9;
+  margin-bottom: 1.25rem;
+  filter: drop-shadow(0 0 40px rgb(255 106 42 / 0.35));
 }
-
-/* --------------------------------------------------------------------------
-   14c. Manual chrome
-
-   The site reads as a numbered manual rather than a brochure. Ordinals, figure
-   frames with captions, and a rail that tracks where you are. Four accents
-   carry fixed meanings and there is no fifth: --ember for the run and the
-   build, --ember-hot for authored text and config, --juggle for tools and the
-   airborne state, --perfect for validators and anything that passes.
-   -------------------------------------------------------------------------- */
-
-/* State chips, layered over the existing .badge */
-
-.chip-empty {
-  border-style: dashed;
-  border-color: var(--rule);
-  background: transparent;
-  color: var(--text-dim);
-}
-
-/* Hero splits once there is room for the contents plate beside the lockup. */
-.hero-grid {
-  display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  align-items: center;
-}
-
-@media (min-width: 68rem) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Section rail. Fixed rather than a page-level grid, so it needs no change to
-   any section's markup and cannot disturb the layout when it is hidden. */
-
-/* --------------------------------------------------------------------------
-   15. Footer
-   -------------------------------------------------------------------------- */
 
 .site-footer {
+  position: relative;
+  overflow: hidden;
   border-top: 1px solid var(--rule);
   background: var(--bg-sunk);
   padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
@@ -1565,13 +2166,15 @@ code {
 .footer-grid {
   display: grid;
   gap: 2.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   margin-bottom: 3rem;
 }
 
 .footer-head {
-  font-family: var(--font-display);
-  font-size: var(--step-0);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--text-bright);
   margin-bottom: 1.1rem;
 }
@@ -1585,23 +2188,23 @@ code {
 }
 
 .footer-grid a:hover {
-  color: var(--ember);
+  color: var(--ember-hot);
 }
 
 .social-row {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .social-row a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 1px solid var(--rule);
-  border-radius: var(--radius);
+  border-radius: 50%;
   color: var(--text-dim);
   transition:
     color 0.25s var(--ease),
@@ -1618,20 +2221,21 @@ code {
 }
 
 .social-row svg {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .footer-base {
-  font-family: var(--font-mono);
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
+  gap: 0.5rem 2rem;
   align-items: center;
   justify-content: space-between;
   padding-top: 2rem;
   border-top: 1px solid var(--rule);
-  font-size: var(--step--1);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
   color: var(--text-dim);
 }
 
@@ -1642,13 +2246,76 @@ code {
   border-top: 0;
 }
 
-.footer-base a:hover {
-  color: var(--ember);
+/* The studio's name, very large and very quiet, closing every page in the
+   game's own typeface. Decorative: the real name is in the footer text. */
+.footer-mark {
+  margin-top: 2.5rem;
+  margin-bottom: -0.1em;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 14.6vw, 13.6rem);
+  line-height: 0.8;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  color: transparent;
+  background: linear-gradient(180deg, rgb(255 106 42 / 0.3), rgb(255 106 42 / 0.03) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
-   16. Motion & print
+   19. Motion
    -------------------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* If JS never runs, nothing should stay invisible. */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page-to-page navigation cross-fades instead of cutting. One rule in
+   browsers that support it, nothing at all in the rest. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 0.16s var(--ease) both vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 0.3s var(--ease-out) both vt-in;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1668,18 +2335,29 @@ code {
     opacity: 1;
     transform: none;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .site-header::after {
+    display: none;
+  }
 }
 
 @media print {
+  body::before,
   .site-header,
   .site-footer,
   .embers,
-  .ember-bed,
   .hearth,
-  .grove,
-  .menu-toggle,
-  .skip {
-    display: none;
+  .gridlines,
+  .hero-field,
+  .hero-hud,
+  .btn-row {
+    display: none !important;
   }
 
   body {
@@ -1687,43 +2365,21 @@ code {
     color: #000;
   }
 
-  /* Recolouring body alone is not enough. Headings carry an explicit light
-     colour, and .ember-text paints its glyphs transparent so they would print
-     as nothing at all. */
   h1,
   h2,
   h3,
   h4,
-  p,
-  li,
-  strong,
-  .dim,
-  .lede,
-  .panel p,
-  .eyebrow,
-  .stat-num,
-  .stat-label {
-    color: #000 !important;
+  strong {
+    color: #000;
   }
 
   .ember-text {
-    background: none;
     -webkit-text-fill-color: #000;
     color: #000;
-    filter: none;
   }
 
-  .panel,
-  .seamfig,
-  .framed {
-    border-color: #999;
-    background: transparent;
-  }
-
-  /* A URL the reader cannot see is not much of a link on paper. */
-  a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 0.85em;
-    color: #555;
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -7,8 +7,6 @@
  * loads first.
  */
 
-.playground-intro { padding-top: 8rem; padding-bottom: 2rem; }
-.playground-intro h1 { font-size: var(--step-4); }
 [data-demo="game"] .demo-stage { grid-template-columns: minmax(0, 1fr); }
 .game-developer-tools { grid-column: 1 / -1; min-width: 0; }
 .game-developer-tools > summary, .experiment-notes > summary {

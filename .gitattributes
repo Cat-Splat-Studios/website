@@ -19,6 +19,8 @@
 *.woff   binary
 *.woff2  binary
 *.zip    binary
+*.mp4    binary
+*.webm   binary
 
 # Unity WebGL builds, under site/games/*/play/. The .unityweb files are already
 # gzip compressed and the game's loader reads them byte for byte. Bare .wasm

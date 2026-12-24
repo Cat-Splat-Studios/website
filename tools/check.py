@@ -26,6 +26,7 @@ PAGES = [
     SITE / "games" / "index.html",
     SITE / "games" / "neon-keys" / "index.html",
     SITE / "playground" / "index.html",
+    SITE / "technology" / "index.html",
     SITE / "services" / "index.html",
     SITE / "about" / "index.html",
     SITE / "404.html",
@@ -50,8 +51,8 @@ EMBEDS = [
 ASSETS = [
     SITE / "assets" / "css" / "site.css",
     SITE / "assets" / "css" / "playground.css",
-    SITE / "assets" / "css" / "showcase.css",
     SITE / "assets" / "js" / "site.js",
+    SITE / "assets" / "js" / "hero.js",
     SITE / "assets" / "js" / "game-frame.js",
     SITE / "assets" / "js" / "playground" / "debug-ui.js",
     SITE / "assets" / "js" / "playground" / "wfc.js",
@@ -157,11 +158,14 @@ for name, tag, cls, skip in [
 # --------------------------------------------------------------------------
 
 EXPECTED_CURRENT = {
-    SITE / "index.html": "index.html",
+    # The header has no Home item: the logo is the way home. So the home page,
+    # like 404, marks nothing current.
+    SITE / "index.html": None,
     SITE / "games" / "index.html": "../games/index.html",
     # A game's own page sits inside Games, so Games stays the current section.
     SITE / "games" / "neon-keys" / "index.html": "../../games/index.html",
     SITE / "playground" / "index.html": "../playground/index.html",
+    SITE / "technology" / "index.html": "../technology/index.html",
     SITE / "services" / "index.html": "../services/index.html",
     SITE / "about" / "index.html": "../about/index.html",
     SITE / "404.html": None,  # not a nav destination
@@ -172,7 +176,7 @@ for page, html in sources.items():
     marked = re.findall(r'<a href="([^"]+)"[^>]*aria-current="page"', html)
     if want is None:
         if marked:
-            fail(f"{rel(page)}: 404 should not mark any nav item current, got {marked}")
+            fail(f"{rel(page)}: should not mark any nav item current, got {marked}")
         continue
     # Once in the desktop nav, once in the mobile nav.
     if marked != [want, want]:
@@ -282,7 +286,8 @@ def resolve(href: str, page: Path) -> Path | None:
 
 
 for page, html in shipped.items():
-    for href in re.findall(r'(?:href|src)="([^"]+)"', html):
+    # poster is here because a footage loop shows nothing else until it plays.
+    for href in re.findall(r'(?:href|src|poster)="([^"]+)"', html):
         if href.startswith(("http://", "https://", "mailto:", "#", "data:")):
             continue
         target = resolve(href, page)
@@ -320,7 +325,7 @@ for page, html in shipped.items():
 for page, html in shipped.items():
     if page.name == "404.html":
         continue
-    for href in re.findall(r'(?:href|src)="(/[^/][^"]*)"', html):
+    for href in re.findall(r'(?:href|src|poster)="(/[^/][^"]*)"', html):
         fail(f'{rel(page)}: "{href}" is root-absolute and breaks file:// opening')
 
 # --------------------------------------------------------------------------
@@ -417,6 +422,28 @@ for page, folder in DOWNLOADS:
             )
 
 # --------------------------------------------------------------------------
+# 3j. Footage. A loop is a silent <video data-loop> that site.js plays only
+#     while it is on screen. Until then, and for anyone with scripts off or
+#     reduced motion on, the poster is the whole picture, so every loop needs
+#     one, needs to stay unloaded until asked for, and must never carry sound.
+#     And nothing sits in assets/media/ unused: a clip nobody links is weight
+#     in the repository and on every clone.
+# --------------------------------------------------------------------------
+
+for page, html in sources.items():
+    for tag in re.findall(r"<video\b[^>]*>", html):
+        for needed in ("data-loop", "muted", "playsinline", 'preload="none"', "poster="):
+            if needed not in tag:
+                fail(f"{rel(page)}: a <video> is missing {needed}: {tag[:70]}...")
+
+MEDIA = SITE / "assets" / "media"
+if MEDIA.exists():
+    everything = "".join(sources.values())
+    for item in sorted(MEDIA.iterdir()):
+        if item.is_file() and f"assets/media/{item.name}" not in everything:
+            fail(f"{rel(item)}: no page uses it")
+
+# --------------------------------------------------------------------------
 # 4. Assets referenced from CSS exist.
 # --------------------------------------------------------------------------
 
@@ -440,9 +467,9 @@ for css_path in STYLESHEETS:
 # --------------------------------------------------------------------------
 
 for page, html in shipped.items():
-    for m in re.finditer(r'<(script|link|img|iframe)\b[^>]*>', html, re.I):
+    for m in re.finditer(r'<(script|link|img|iframe|video|source)\b[^>]*>', html, re.I):
         tag = m.group(0)
-        res = re.search(r'(?:src|href)="(https?://[^"]+)"', tag)
+        res = re.search(r'(?:src|href|poster)="(https?://[^"]+)"', tag)
         if res and not (m.group(1).lower() == "link" and 'rel="canonical"' in tag):
             fail(f"{rel(page)}: external subresource {res.group(1)}")
 
