@@ -7,7 +7,7 @@
     <title>Technology · Cat Splat Studios</title>
     <meta
       name="description"
-      content="Cat Splat Engine, our C++ engine with OpenGL and ray-traced Vulkan renderers, the SFX FORGE sound-effects synthesizer for games, and the Unity packages behind our work." />
+      content="Cat Splat Engine, our C++ engine with OpenGL and ray-traced Vulkan renderers, the SFX FORGE sound-effects synthesizer for games, the Content Studio behind Twigspark, and the Unity packages behind our work." />
     <link rel="canonical" href="https://catsplatstudios.com/technology/" />
 
     <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Technology · Cat Splat Studios" />
     <meta
       property="og:description"
-      content="Cat Splat Engine, our C++ engine with OpenGL and ray-traced Vulkan renderers, the SFX FORGE sound-effects synthesizer for games, and the Unity packages behind our work." />
+      content="Cat Splat Engine, our C++ engine with OpenGL and ray-traced Vulkan renderers, the SFX FORGE sound-effects synthesizer for games, the Content Studio behind Twigspark, and the Unity packages behind our work." />
     <meta property="og:url" content="https://catsplatstudios.com/technology/" />
     <meta property="og:image" content="https://catsplatstudios.com/assets/img/og-card.png" />
     <meta property="og:image:width" content="1200" />
@@ -90,8 +90,8 @@
         <div class="shell">
           <p class="eyebrow">Technology</p>
           <h1>The tools<br /><span class="ember-text">under the games.</span></h1>
-          <p class="lede">Our own C++ engine, a sound-effects synthesizer for games, and the Unity packages we rely on. Most of it is open source, so you can read the work before you talk to us.</p>
-          <nav class="btn-row" aria-label="Technology sections"><a class="btn btn-ghost" href="#engine">Cat Splat Engine</a><a class="btn btn-ghost" href="#sfx-forge">SFX FORGE</a><a class="btn btn-ghost" href="#unity">Unity packages</a><a class="btn btn-ghost" href="#testing">How we test</a></nav>
+          <p class="lede">Our own C++ engine, a sound-effects synthesizer for games, the app our card game's content is made in, and the Unity packages we rely on. Most of it is open source, so you can read the work before you talk to us.</p>
+          <nav class="btn-row" aria-label="Technology sections"><a class="btn btn-ghost" href="#engine">Cat Splat Engine</a><a class="btn btn-ghost" href="#sfx-forge">SFX FORGE</a><a class="btn btn-ghost" href="#content-studio">Content Studio</a><a class="btn btn-ghost" href="#unity">Unity packages</a><a class="btn btn-ghost" href="#testing">How we test</a></nav>
         </div>
       </section>
 
@@ -196,8 +196,109 @@
         </div>
       </section>
 
+      <!-- ===================== CONTENT STUDIO =====================
+           Every figure here was counted in Twigspark's content, or measured by
+           running the Studio, on the date the page gives. The screenshots are
+           the Studio itself, open on the game's real content. Keep the second
+           list honest: "without code" is where this is heading, not where it is. -->
+      <section class="section section-sunk section-lit tone-felt" id="content-studio">
+        <div class="shell">
+          <div class="section-head section-head-row reveal">
+            <div><p class="eyebrow">Content tools · In development</p><h2>Content Studio</h2></div>
+            <p class="lede">A desktop app for the people who design and write Twigspark. They change its cards, rules, decks and story in forms, and the Studio checks each change against the game's real rules before it can be saved.</p>
+          </div>
+
+          <figure class="figure reveal">
+            <div class="media"><img src="../assets/media/studio-rules.webp" alt="The Content Studio's Rules page. A table lists each rule down the side, such as starting life, with three named versions of the rules in columns. Cells that differ from the standard rules are tinted gold, and a badge marks the version in play." width="1600" height="1000" /></div>
+            <figcaption>The Rules page. Three versions of the game's rules sit side by side. Gold cells differ from the standard rules, and a badge marks the version in play.</figcaption>
+          </figure>
+
+          <div class="facts block-gap reveal">
+            <div class="fact"><span class="fact-num">300</span><span class="fact-label">cards in the game, every one editable here</span></div>
+            <div class="fact"><span class="fact-num">21</span><span class="fact-label">match rules, each one set in a form</span></div>
+            <div class="fact"><span class="fact-num">38,720</span><span class="fact-label">matches the computer plays in one full balance test</span></div>
+            <div class="fact"><span class="fact-num">0</span><span class="fact-label">frameworks or libraries in its interface</span></div>
+          </div>
+          <p class="facts-note reveal">Counted in the game's content, and by running the Studio, on 25 December 2026.</p>
+
+          <article class="feature block-gap reveal">
+            <figure class="figure">
+              <div class="media"><video data-loop muted loop playsinline preload="none" width="1200" height="588" poster="../assets/media/studio-check.webp" aria-label="In the Content Studio, a starting life of 20 is changed to 0. A red line appears under the field, and the bar below says saving is blocked until it is fixed. Typing 20 again clears it."><source src="../assets/media/studio-check.mp4" type="video/mp4" /></video></div>
+              <figcaption>A starting life of zero, caught and then fixed. Recorded from the app.</figcaption>
+            </figure>
+            <div class="feature-copy">
+              <p class="eyebrow">Checking</p>
+              <h3>It catches the mistake while you are still typing.</h3>
+              <p>Set a starting life of zero and the Studio says so beside the field, in plain words, half a second after you stop typing. It will not save or export while a problem is open.</p>
+              <p>The checks are the game's own: the Studio is built from the same rules code the game runs. A few checks still happen only when the game starts.</p>
+              <p class="dim">Undo goes back 60 steps, and every save keeps a dated backup.</p>
+            </div>
+          </article>
+
+          <article class="feature feature-flip reveal">
+            <figure class="figure">
+              <div class="media"><img src="../assets/media/studio-test.webp" alt="A test result in the Content Studio. A verdict in bold says the edge moved to the second player. Below it, a table lists decks such as Tempo, Control and Aggro with their scores under two versions of the rules and a short note on each." width="1400" height="1021" loading="lazy" /></div>
+              <figcaption>A real result: the rules in play today, compared with the game's standard rules.</figcaption>
+            </figure>
+            <div class="feature-copy">
+              <p class="eyebrow">Balance</p>
+              <h3>Ask the computer to play it.</h3>
+              <p>Set up a version of the rules and press one button. Computer players play every ready-made deck against every other, under the standard rules and under yours, and the Studio reports the difference: who wins more, how long a match lasts, and which decks came out ahead.</p>
+              <p>The answer starts with a written verdict, with the numbers for each deck underneath. A full test took under a minute on our PC.</p>
+              <p class="dim">The Studio marks every result "AI self-play, not how people play". It is a first look, and no replacement for playing with people.</p>
+            </div>
+          </article>
+
+          <div class="figure-pair block-gap">
+            <figure class="figure reveal" style="--ar: 1">
+              <div class="media"><img src="../assets/media/studio-leader.webp" alt="The Leaders page: a list of leaders on the left, and on the right a preview card of Relay Captain, a cut-paper hare in flying goggles, with its ability written underneath." width="1200" height="1198" loading="lazy" /></div>
+              <figcaption>Leaders. The preview puts a leader's picture, name and ability together as you edit.</figcaption>
+            </figure>
+            <figure class="figure reveal" style="--ar: 1.165">
+              <div class="media"><img src="../assets/media/studio-story.webp" alt="The Story page, previewing the game's opening: a title, the first step named A place for you, and a round portrait of the character who speaks." width="1200" height="1030" loading="lazy" /></div>
+              <figcaption>Story. A writer can read a scene through in order, pictures and all, without starting the game.</figcaption>
+            </figure>
+          </div>
+          <p class="clip-note reveal">The portraits and the words in these screenshots are stand-ins.</p>
+
+          <div class="section-head block-gap reveal">
+            <h3>Where it stands.</h3>
+            <p class="lede">The aim is that a designer or a writer can change the game without touching code. We are part of the way there.</p>
+          </div>
+          <div class="ledger reveal">
+            <div>
+              <h3>What a designer can do today</h3>
+              <ul class="ticks">
+                <li><strong>Tune the rules.</strong> Starting life, the pace of a turn, whether leaders are in play. Keep several versions side by side and choose which one the game uses.</li>
+                <li><strong>Change cards, leaders and terrain.</strong> Costs, strength, what a card does and the words printed on it.</li>
+                <li><strong>Build decks.</strong> The ready-made decks, and the decks of the rivals already in the game.</li>
+                <li><strong>Write the story.</strong> Conversations, choices and the game's opening, each with a preview.</li>
+                <li><strong>Try it before saving.</strong> Test unsaved card and deck changes against the saved game, then undo them if they were a bad idea.</li>
+              </ul>
+            </div>
+            <div class="ledger-next">
+              <h3>What still needs a programmer</h3>
+              <ul class="ticks">
+                <li><strong>Getting a change into the game.</strong> The Studio saves the finished changes as one file, and one of us brings it into the game. Copies already installed do not update themselves.</li>
+                <li><strong>A brand-new card.</strong> Changing a card is all Studio. Adding one still needs a file edited by hand.</li>
+                <li><strong>New kinds of effect.</strong> A designer combines the effects that exist. A new kind is code.</li>
+                <li><strong>Lessons and new rivals.</strong> The tutorial is made outside the Studio, and a new rival needs one of us to give them a seat.</li>
+                <li><strong>Everything around the cards.</strong> Models, animation, fonts and the places you visit are made elsewhere.</li>
+                <li><strong>Other people.</strong> It runs on Windows, and so far only the people building it have used it.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="notes notes-3 block-gap reveal">
+            <article class="note"><h3>Plain web inside</h3><p>The interface is four hand-written files of HTML, CSS and JavaScript, with no framework and no library behind them. This site is made the same way.</p></article>
+            <article class="note"><h3>Part of a toolkit</h3><p>The Studio is part of CardForge, the toolkit Twigspark is built on. The game's rules and the way its content is stored are kept apart from the game itself, so they can be reused.</p></article>
+            <article class="note"><h3>The same idea in Unity</h3><p>Sentinels of Gleamwood has its own version, the Content Workbench: a window inside the Unity editor where the game's content is edited without opening any code.</p></article>
+          </div>
+        </div>
+      </section>
+
       <!-- ===================== UNITY PACKAGES ===================== -->
-      <section class="section section-sunk" id="unity">
+      <section class="section" id="unity">
         <div class="shell">
           <div class="section-head section-head-row reveal">
             <div><p class="eyebrow">Unity packages</p><h2>Small tools we use every day.</h2></div>
@@ -213,7 +314,7 @@
       </section>
 
       <!-- ===================== TESTING ===================== -->
-      <section class="section" id="testing">
+      <section class="section section-sunk" id="testing">
         <div class="shell">
           <div class="section-head section-head-row reveal">
             <div><p class="eyebrow">How we keep it working</p><h2>We test by playing.</h2></div>
@@ -222,7 +323,7 @@
           <div class="notes notes-3 reveal">
             <article class="note"><h3>Sentinels of Gleamwood</h3><p>More than two thousand automated tests start the real game and play it, from a single attack to a whole generated level.</p></article>
             <article class="note tone-sky"><h3>Cat Splat Engine</h3><p>Every change has to pass on Windows and Linux. The fighting game's simulation must produce identical results from two different compilers, which is what lets rollback netcode trust it.</p></article>
-            <article class="note tone-felt"><h3>Our next game</h3><p>Computer players play full matches against each other on every change, so a broken rule shows up before a person sits down to play.</p></article>
+            <article class="note tone-felt"><h3>Twigspark</h3><p>Computer players play whole matches against each other in the project's checks, so a broken rule shows up before a person sits down to play.</p><a class="text-link" href="#content-studio">The same players test balance →</a></article>
           </div>
         </div>
       </section>

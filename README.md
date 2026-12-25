@@ -21,7 +21,7 @@ site/                        everything in here is published, as-is
 ├── games/index.html         Games
 ├── games/neon-keys/         NEON KEYS: index.html is the page, play/ is the game build
 ├── playground/index.html    Playground, the interactive demos
-├── technology/index.html    Technology: the engine, SFX FORGE, the Unity packages
+├── technology/index.html    Technology: the engine, SFX FORGE, the Content Studio, the Unity packages
 ├── services/index.html      Services
 ├── about/index.html         About
 ├── 404.html                 served by GitHub Pages on any unknown path
@@ -159,7 +159,8 @@ Those five accents have fixed meanings and there is no sixth.
 **Tones are not accents.** The page is dark and quiet on purpose, and the light comes from
 the work. A block can set a tone, two colours taken from that project's own art, with a
 `tone-*` class: `tone-neon` for NEON KEYS, `tone-flux` for Shifter, `tone-sky` for the
-engine, `tone-forge` for SFX FORGE, `tone-leaf` for the Playground's generators. Inside
+engine, `tone-forge` for SFX FORGE, `tone-leaf` for the Playground's generators,
+`tone-felt` for Twigspark and its Content Studio. Inside
 it, eyebrows, tags, glows and gradient text pick the tone up through `--tone` and
 `--tone-2`. Outside a tone everything is ember. A tone belongs to a project and is used
 nowhere else, so the brand still has five colours, not eleven.
@@ -211,16 +212,28 @@ It does no work while the hero is off screen or the tab is in the background.
 `assets/media/` holds what the site shows of our own work.
 
 - **Loops** are short, silent recordings of things on this site running: NEON KEYS, Ember
-  Run, the tile generator, the world builder. Each is an H.264 `.mp4` with a `.webp`
+  Run, the tile generator, the world builder. One more, `studio-check`, is the Content
+  Studio catching a mistake, recorded from the app. Each is an H.264 `.mp4` with a `.webp`
   poster of the same name. The markup is
   `<video data-loop muted loop playsinline preload="none" poster="...">`, with no controls.
   `site.js` plays a loop while it is on screen and pauses it when it leaves, so a page
-  costs nothing until a clip is in view. They were captured from the pages themselves
-  and encoded with `ffmpeg -c:v libx264 -preset veryslow -crf 25 -pix_fmt yuv420p
+  costs nothing until a clip is in view. The site's own loops were captured from the pages
+  themselves. All of them were encoded with `ffmpeg -c:v libx264 -preset veryslow -crf 25 -pix_fmt yuv420p
   -movflags +faststart -an`. Keep them under about ten seconds and half a megabyte.
 - **The comparison slider** on Home and Technology is two screenshots of one frame from
   the engine's platformer demo, one from each renderer, taken from the engine's own wiki.
   Replace them as a pair or the wipe stops lining up.
+- **The Content Studio screenshots** (`studio-*`) are the Studio itself, open on a copy of
+  Twigspark's real content, with the local folder path shortened and nothing else changed.
+  The numbers in the test result are from a test that was really run. The story screenshot
+  is cropped above the line of dialogue, because the game's words are still stand-ins.
+  Retake them from the app when it changes; do not edit a screenshot to match.
+- **The Twigspark pictures** (`twigspark-*`) are captures from the game, except
+  `twigspark-leaders`, which is the twelve leader pictures laid out on one sheet. The art
+  in them was drawn by code as a stand-in, and the page says so. The card illustrations
+  are placeholders too and are not ready to show, so no picture here shows a card face
+  or a match in play. Keep it that way until the real art exists, and never caption a
+  stand-in as finished art.
 - **Say what a picture is.** Captions name recordings as recordings and project artwork as
   artwork. Sentinels of Gleamwood has no art cleared to show, so it gets a title plate,
   type on a lit ground, and not a mock screenshot. Do not put a placeholder in a frame
@@ -232,6 +245,17 @@ That page states figures about the engine: its test count, its renderers, its sc
 languages. Each was counted in the engine's repository on the date the page prints beside
 them, and nothing in this repo can check them. Recount before changing one, change the
 date when you do, and keep the "what is not there yet" box as current as the other one.
+
+The Content Studio section works the same way. Its card and rule counts come from
+Twigspark's content, and the match count from running one full balance test in the Studio.
+Its second list, "What still needs a programmer", matters more than the first: changing the
+game without code is where the Studio is heading, not where it is, and the page should
+never say otherwise until that list is empty.
+
+If the game's name ever changes, it appears in the copy of four pages (Home, Games,
+Technology, About), in three of the game pictures (the title screen, the open book and,
+cut off at the edge, the table), in three of the Studio screenshots (rules, leader, story),
+in the `twigspark-*` file names and in the `#twigspark` anchor.
 
 ## The playground
 
@@ -332,7 +356,7 @@ component wrappers, Framer Motion, Recharts, Embla and a patched router, all to 
 pages of static text. It was rebuilt as flat files in August 2026 to cut the dependency
 surface to zero. In December 2026 it was redesigned around showing the work: footage of
 the browser games, a live hero, a Technology page, and one stylesheet again in place of
-two. The old implementation is in the git history if it is ever wanted back.
+two. Later that month Twigspark and its Content Studio were added. The old implementation is in the git history if it is ever wanted back.
 
 ## License
 

@@ -476,6 +476,11 @@ h2 + .lede {
   margin-top: 1.25rem;
 }
 
+/* A smaller heading that opens a part of a long section. */
+.section-head h3 + .lede {
+  margin-top: 0.75rem;
+}
+
 .section-head-row > .lede {
   margin-top: 1.15rem;
 }
